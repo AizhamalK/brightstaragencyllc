@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRIGHTSTAR AGENCY LLC — Insurance Solutions</title>
+  <meta name="description" content="BRIGHTSTAR AGENCY LLC — Personal & Commercial insurance: Auto, Home, Business, Trucking, Transportation and more. Same-day quotes." />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BRIGHTSTAR AGENCY LLC — Insurance Solutions" />
+  <meta property="og:description" content="Personal & Commercial insurance: Auto, Home, Business, Trucking, Transportation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://brightstaragencyllc.com/" />
+
+  <style>
+    :root{
+      --bg0:#040010;
+      --bg1:#090224;
+      --ink:#fbf9ff;
+      --muted:rgba(251,249,255,.72);
+      --purple:#7c3aed;
+      --violet:#a78bfa;
+      --shadow: 0 26px 90px rgba(0,0,0,.5);
+      --r: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 10% 15%, rgba(124,58,237,.16), transparent 60%),
+        radial-gradient(900px 650px at 85% 30%, rgba(167,139,250,.12), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{color:rgba(251,249,255,.96); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* BG */
+    .bg{position:fixed; inset:0; z-index:-3; overflow:hidden}
+    .blob{
+      position:absolute; width:720px; height:720px; border-radius:999px;
+      filter: blur(80px); opacity:.48; mix-blend-mode: screen;
+      animation: drift 14s ease-in-out infinite;
+      transform: translate3d(0,0,0);
+    }
+    .b1{ left:-260px; top:-110px; background: rgba(124,58,237,.95); }
+    .b2{ right:-300px; top:180px; background: rgba(167,139,250,.70); animation-duration: 18s; }
+    .b3{ left:35%; bottom:-380px; background: rgba(255,255,255,.14); width:900px; height:900px; opacity:.25; animation-duration: 22s; }
+    @keyframes drift{ 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(28px,-22px) scale(1.05)} }
+
+    .mesh{
+      position:absolute; inset:-1px; z-index:-2; opacity:.9;
+      background:
+        radial-gradient(600px 400px at 40% 20%, rgba(255,255,255,.07), transparent 70%),
+        radial-gradient(700px 460px at 78% 28%, rgba(124,58,237,.10), transparent 72%),
+        radial-gradient(640px 420px at 20% 70%, rgba(167,139,250,.08), transparent 70%);
+    }
+    .grid{
+      position:absolute; inset:0; z-index:-1; opacity:.52;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image: radial-gradient(720px 520px at 45% 12%, black 45%, transparent 78%);
+    }
+    canvas#fx{ position:absolute; inset:0; z-index:-1; opacity:.9 }
+
+    .wrap{max-width:1180px; margin:0 auto; padding:18px 18px 40px;}
+
+    /* Top bar */
+    .topbar{
+      display:flex; justify-content:space-between; align-items:center; gap:14px;
+      padding: 10px 0 10px;
+    }
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:46px; height:46px; border-radius:16px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.65), transparent 55%),
+        linear-gradient(135deg, rgba(124,58,237,1), rgba(167,139,250,1));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 18px 60px rgba(124,58,237,.25);
+      position:relative; overflow:hidden;
+    }
+    .logo::after{
+      content:""; position:absolute; inset:-1px;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.40) 45%, transparent 70%);
+      transform: translateX(-120%);
+      animation: shine 2.9s ease-in-out infinite;
+    }
+    @keyframes shine{ 0%,45%{transform:translateX(-120%)} 70%,100%{transform:translateX(120%)} }
+
+    .brand-name{font-weight:950; letter-spacing:.5px;}
+    .brand-sub{font-size:12px; color:var(--muted); margin-top:2px;}
+
+    .nav{
+      display:flex; align-items:center; gap:14px;
+      color: rgba(251,249,255,.82);
+      font-size: 13px;
+    }
+    .nav a{ color: rgba(251,249,255,.82); }
+    .nav a:hover{ color: rgba(251,249,255,.98); }
+
+    .ctaWrap{display:flex; align-items:center; gap:10px;}
+    .cta{
+      display:flex; align-items:center; gap:10px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 60px rgba(0,0,0,.22);
+      font-size: 13px;
+      white-space: nowrap;
+      cursor:pointer;
+      transition: transform .12s ease;
+      color: rgba(251,249,255,.96);
+    }
+    .cta:active{ transform: translateY(1px) scale(.99); }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background:var(--violet);
+      box-shadow:0 0 0 6px rgba(167,139,250,.15);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse{ 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.15);opacity:.85} }
+
+    .cta2{
+      display:flex; align-items:center; gap:8px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(124,58,237,.10);
+      border: 1px solid rgba(167,139,250,.26);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 60px rgba(0,0,0,.18);
+      font-size: 13px;
+      white-space: nowrap;
+      cursor:pointer;
+      transition: transform .12s ease;
+      color: rgba(251,249,255,.96);
+    }
+    .cta2:hover{ filter: brightness(1.05); }
+    .cta2:active{ transform: translateY(1px) scale(.99); }
+
+    /* Cards */
+    .card{
+      border-radius: calc(var(--r) + 6px);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transform: translateY(12px);
+      opacity:0;
+      transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s ease;
+    }
+    .card.show{ transform: translateY(0); opacity:1; }
+    .card::before{
+      content:""; position:absolute; inset:-2px;
+      background:
+        radial-gradient(620px 340px at 15% 0%, rgba(124,58,237,.30), transparent 60%),
+        radial-gradient(580px 340px at 95% 12%, rgba(167,139,250,.20), transparent 60%);
+      pointer-events:none;
+    }
+    .card::after{
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.08) 45%, transparent 70%);
+      transform: translateX(-140%); opacity:.75; pointer-events:none;
+    }
+    .card:hover::after{ animation: sweep 1.2s ease; }
+    @keyframes sweep{ to{ transform: translateX(140%); } }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1.25fr .85fr;
+      gap: 16px;
+      align-items:stretch;
+      margin-top: 10px;
+    }
+    .heroLeft{ padding: 22px; }
+
+    .pill2{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      font-size: 12.5px;
+      color: rgba(251,249,255,.92);
+      box-shadow: 0 16px 55px rgba(0,0,0,.18);
+    }
+    .spark{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--purple);
+      box-shadow: 0 0 0 6px rgba(124,58,237,.18);
+    }
+
+    h1{
+      margin: 12px 0 10px;
+      font-size: clamp(34px, 4.8vw, 56px);
+      line-height: 1.05;
+      letter-spacing:-.7px;
+      position:relative;
+    }
+    .accent{
+      background: linear-gradient(90deg, #fff, var(--violet));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .lead{
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 760px;
+    }
+    .sublead{
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: rgba(251,249,255,.78);
+    }
+    .sublead b{ color: rgba(251,249,255,.94); }
+
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; margin: 12px 0 0; }
+    .chip{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(251,249,255,.88);
+      font-size: 13px;
+      transition: transform .18s ease, background .18s ease;
+      user-select:none;
+    }
+    .chip:hover{ transform: translateY(-2px); background: rgba(255,255,255,.10); }
+
+    .heroRight{ padding: 18px; }
+    .subTitle{ font-weight:950; letter-spacing:.2px; }
+    .subText{ margin-top:4px; font-size:12.5px; color:var(--muted); }
+
+    .miniRows{ display:grid; gap:10px; margin-top:12px; }
+    .miniRow{
+      display:flex; gap:10px; align-items:center;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .miniRow:hover{ transform: translateY(-2px); background: rgba(255,255,255,.10); }
+    .ic{ width:18px; height:18px; opacity:.92; }
+
+    /* Single benefits card only */
+    .section{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+    .pad{ padding: 18px; }
+    h2{ margin:0 0 8px; font-size: 20px; }
+    .p{ margin:0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+    .bul{ margin: 10px 0 0; padding-left: 18px; color: rgba(251,249,255,.86); font-size: 13px; }
+    .bul li{ margin: 8px 0; }
+
+    /* Form area */
+    .formWrap{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items:start;
+    }
+    .formHead{ padding: 18px 18px 0; }
+    .formHead h2{ margin:0; }
+    .formHead .p{ margin-top:6px; }
+
+    form{ padding: 16px 18px 18px; }
+    .row{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field{ display:flex; flex-direction:column; gap: 8px; margin-bottom: 12px; }
+    .field span{ font-size: 12.5px; color: rgba(251,249,255,.88); }
+
+    input, select{
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(10, 6, 20, .55);
+      color: var(--ink);
+      outline:none;
+      transition: .2s ease;
+    }
+    select{ cursor:pointer; }
+    input::placeholder{ color: rgba(251,249,255,.45); }
+    input:focus, select:focus{
+      border-color: rgba(167,139,250,.62);
+      box-shadow: 0 0 0 4px rgba(167,139,250,.14);
+    }
+
+    .btnRow{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 4px; }
+    .btn{
+      flex:1;
+      min-width: 220px;
+      height: 54px;
+      border:none;
+      border-radius: 16px;
+      cursor:pointer;
+      font-weight: 950;
+      letter-spacing: .2px;
+      color: #140a2b;
+      background: linear-gradient(90deg, #fff, var(--violet));
+      box-shadow: 0 22px 70px rgba(124,58,237,.18);
+      position:relative;
+      overflow:hidden;
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:hover{ filter: brightness(1.03); }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn:disabled{ opacity:.75; cursor:not-allowed; }
+    .btn::after{
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.60) 45%, transparent 70%);
+      transform: translateX(-120%);
+      animation: shine 3.2s ease-in-out infinite;
+      opacity:.8;
+    }
+
+    .btnGhost{
+      flex:1;
+      min-width: 220px;
+      height: 54px;
+      border-radius: 16px;
+      cursor:pointer;
+      font-weight: 900;
+      letter-spacing: .2px;
+      color: rgba(251,249,255,.94);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.18);
+      transition: transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    .btnGhost:hover{ background: rgba(255,255,255,.09); }
+    .btnGhost:active{ transform: translateY(1px) scale(.99); }
+
+    .status{ margin-top: 12px; min-height: 22px; font-size: 13px; color: rgba(255,255,255,.92); }
+    .fineprint{ margin-top: 10px; font-size: 12px; color: rgba(251,249,255,.58); }
+
+    .footer{
+      margin-top: 16px;
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      color: rgba(251,249,255,.55);
+      font-size: 12.5px;
+      padding: 12px 0 0;
+    }
+
+    @media (max-width: 980px){
+      .nav{ display:none; }
+      .hero{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px){
+      .row{ grid-template-columns: 1fr; }
+      .btn{ min-width: 100%; }
+      .btnGhost{ min-width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="mesh"></div>
+    <div class="grid"></div>
+    <canvas id="fx"></canvas>
+  </div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div class="brand-name">BRIGHTSTAR AGENCY LLC</div>
+          <div class="brand-sub">Insurance Solutions • USA</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <a href="#benefits">Benefits</a>
+        <a href="#request">Request</a>
+      </div>
+
+      <div class="ctaWrap">
+        <button class="cta2" id="textCta" type="button" aria-label="Text us">Text Us</button>
+        <button class="cta" id="scrollCta" type="button" aria-label="Scroll to request form">
+          <span class="dot"></span>
+          Request a Quote
+        </button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="card heroLeft" data-reveal>
+        <span class="pill2"><span class="spark"></span> Licensed agents • Multiple carriers • Same-day quotes</span>
+
+        <h1>
+          Personal & <span class="accent">Commercial</span> insurance<br/>
+          for you and your <span class="accent">business</span>.
+        </h1>
+
+        <p class="lead">
+          Auto, Home, Business, Trucking, Transportation — clear options and fast support.
+        </p>
+
+        <p class="sublead">
+          <b>Trucking:</b> Liability • Cargo • Physical Damage • Non-Trucking
+        </p>
+
+        <div class="chips">
+          <span class="chip">Personal Auto</span>
+          <span class="chip">Home</span>
+          <span class="chip">Business</span>
+          <span class="chip">Trucking</span>
+          <span class="chip">Transportation</span>
+        </div>
+      </div>
+
+      <aside class="card heroRight" data-reveal>
+        <div class="subTitle">Clear steps. Real support.</div>
+        <div class="subText">Simple request → quick call back → coverage options.</div>
+
+        <div class="miniRows">
+          <div class="miniRow">
+            <svg class="ic" viewBox="0 0 24 24" fill="none">
+              <path d="M6.5 3.5h3l1 5-2 1.5c1.2 2.3 3.1 4.2 5.4 5.4L15.5 15l5 1v3c0 1-1 2-2.2 2C10.5 21 3 13.5 3 5.7 3 4.5 4 3.5 5 3.5h1.5z"
+                    stroke="rgba(255,255,255,.92)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div><b>Phone:</b> <a href="tel:+14452377378">+1 (445) 237-7378</a></div>
+          </div>
+
+          <div class="miniRow">
+            <svg class="ic" viewBox="0 0 24 24" fill="none">
+              <path d="M4 6h16v12H4V6z" stroke="rgba(255,255,255,.92)" stroke-width="1.6" />
+              <path d="M4 7l8 6 8-6" stroke="rgba(255,255,255,.92)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div><b>Email:</b> <a href="mailto:brightstaragencyllc@gmail.com">brightstaragencyllc@gmail.com</a></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="card pad" data-reveal>
+        <h2>Fast, simple, and accurate quotes</h2>
+        <p class="p">
+          We ask only what we need to match you with the right coverage. Then we follow up quickly
+          with clear options — no confusing paperwork.
+        </p>
+        <ul class="bul">
+          <li>Quick call back & clear next steps</li>
+          <li>Personal + commercial solutions</li>
+          <li>Privacy-first communication</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="formWrap" id="request">
+      <div class="card" data-reveal>
+        <div class="formHead">
+          <h2>Request a Call / Quote</h2>
+          <p class="p">Fill in your details — we’ll contact you shortly.</p>
+        </div>
+
+        <form id="leadForm" action="https://formspree.io/f/mojjqnbq" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New Lead — BRIGHTSTAR AGENCY LLC" />
+
+          <div class="row">
+            <label class="field">
+              <span>First Name</span>
+              <input name="firstName" type="text" placeholder="John" autocomplete="given-name" required />
+            </label>
+            <label class="field">
+              <span>Last Name</span>
+              <input name="lastName" type="text" placeholder="Smith" autocomplete="family-name" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>Phone</span>
+              <input name="phone" type="tel" placeholder="(445) 237-7378" autocomplete="tel" required />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input name="email" type="email" placeholder="you@email.com" autocomplete="email" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>ZIP Code</span>
+              <input name="zip" type="text" inputmode="numeric" placeholder="19103" autocomplete="postal-code" required />
+            </label>
+            <label class="field">
+              <span>Type of Coverage</span>
+              <select name="coverage" required>
+                <option value="" selected disabled>Select coverage</option>
+                <option>Personal Auto</option>
+                <option>Home</option>
+                <option>Business</option>
+                <option>Trucking</option>
+                <option>Transportation</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>Preferred Contact</span>
+              <select name="preferredContact" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>Call</option>
+                <option>Text</option>
+                <option>Email</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Best Time to Contact</span>
+              <select name="bestTime" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="btnRow">
+            <button class="btn" type="submit">Submit</button>
+            <button class="btnGhost" id="callNow" type="button">Call Now</button>
+          </div>
+
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+
+          <div class="fineprint">
+            By submitting, you consent to be contacted by BRIGHTSTAR AGENCY LLC.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>© <span id="year"></span> BRIGHTSTAR AGENCY LLC. All rights reserved.</div>
+      <div style="color:rgba(251,249,255,.55)">Licensed Insurance Agency • USA</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("scrollCta").addEventListener("click", () => {
+      document.getElementById("request").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    document.getElementById("textCta").addEventListener("click", () => {
+      window.location.href = "sms:+14452377378";
+    });
+    document.getElementById("callNow").addEventListener("click", () => {
+      window.location.href = "tel:+14452377378";
+    });
+
+    const items = document.querySelectorAll("[data-reveal]");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    function resize(){
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const dots = Array.from({length: 78}, () => ({
+      x: Math.random()*window.innerWidth,
+      y: Math.random()*window.innerHeight,
+      r: 1 + Math.random()*2.2,
+      vx: (-0.28 + Math.random()*0.56),
+      vy: (-0.28 + Math.random()*0.56),
+      a: 0.14 + Math.random()*0.30
+    }));
+
+    function tick(){
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+      for(const p of dots){
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < -30) p.x = window.innerWidth + 30;
+        if(p.x > window.innerWidth + 30) p.x = -30;
+        if(p.y < -30) p.y = window.innerHeight + 30;
+        if(p.y > window.innerHeight + 30) p.y = -30;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = `rgba(167,139,250,${p.a})`;
+        ctx.fill();
+      }
+
+      for(let i=0;i<dots.length;i++){
+        for(let j=i+1;j<dots.length;j++){
+          const a = dots[i], b = dots[j];
+          const dx = a.x-b.x, dy = a.y-b.y;
+          const dist = Math.hypot(dx,dy);
+          if(dist < 135){
+            const alpha = (1 - dist/135) * 0.16;
+            ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+
+  <script>
+    const form = document.getElementById("leadForm");
+    const statusEl = document.getElementById("status");
+
+    const setStatus = (t, type="ok") => {
+      statusEl.textContent = t;
+      statusEl.style.color = type === "error"
+        ? "rgba(255,170,170,.95)"
+        : "rgba(255,255,255,.92)";
+    };
+
+    const isZipOk = (zip) => /^\d{5}(-\d{4})?$/.test(zip);
+    const isPhoneOk = (phone) => {
+      const digits = phone.replace(/\D/g, "");
+      return digits.length >= 10;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const firstName = form.firstName.value.trim();
+      const lastName  = form.lastName.value.trim();
+      const phone     = form.phone.value.trim();
+      const email     = form.email.value.trim();
+      const zip       = form.zip.value.trim();
+      const coverage  = form.coverage.value;
+      const preferred = form.preferredContact.value;
+      const bestTime  = form.bestTime.value;
+
+      if(!firstName || !lastName || !phone || !email || !zip || !coverage || !preferred || !bestTime){
+        setStatus("Please fill in all fields.", "error");
+        return;
+      }
+      if(!isPhoneOk(phone)){
+        setStatus("Please enter a valid phone number.", "error");
+        return;
+      }
+      if(!isZipOk(zip)){
+        setStatus("Please enter a valid ZIP Code (e.g., 19103).", "error");
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      setStatus("Sending…");
+
+      try{
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+
+        if(res.ok){
+          setStatus("✅ Thank you! We’ll contact you shortly. If urgent — call or text us now.");
+          form.reset();
+        } else {
+          setStatus("❌ Something went wrong. Please try again.", "error");
+        }
+      } catch {
+        setStatus("❌ Network error. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
